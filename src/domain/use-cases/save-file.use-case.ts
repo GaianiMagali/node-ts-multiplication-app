@@ -7,7 +7,7 @@ export interface SaveFileUseCase {
 export interface Options {
     fileName?: string;
     fileContent: string;
-    destinationPath?: string;
+    fileDestination?: string;
 };
 
 export class SaveFile implements SaveFileUseCase {
@@ -22,16 +22,16 @@ export class SaveFile implements SaveFileUseCase {
     execute({
         fileName = 'table',
         fileContent, 
-        destinationPath = 'outputs'
+        fileDestination = 'outputs'
         } : Options): boolean {
 
         try {
-            fs.mkdirSync(destinationPath, { recursive: true });
-            fs.writeFileSync(`outputs/tabla-${fileName}.txt`, fileContent);
-
+            fs.mkdirSync(fileDestination, { recursive: true });
+            fs.writeFileSync(`${fileDestination}/${fileName}.txt`, fileContent);
             return true;
+
         } catch (error) {
-            console.error(error);
+            //console.error(error);  //Winston
             return false;
         }
     }

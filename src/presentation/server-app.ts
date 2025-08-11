@@ -6,12 +6,12 @@ export interface RunOptions {
   limit: number;
   showTable: boolean;
   fileName: string;
-  destinationPath: string;
+  fileDestination: string;
 }
 
 export class ServerApp {
 
-  static run({ base, limit, showTable, fileName, destinationPath }: RunOptions) {
+  static run({ base, limit, showTable, fileName, fileDestination }: RunOptions) {
     console.log('ServerApp is running...');
     const table = new CreateTableUseCase()
       .execute({
@@ -21,7 +21,7 @@ export class ServerApp {
     const wasCreated = new SaveFile()
     .execute({
       fileContent: table,
-      destinationPath,
+      fileDestination,
       fileName
      });
 

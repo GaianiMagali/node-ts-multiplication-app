@@ -7,7 +7,7 @@ import { RunOptions, ServerApp } from "./presentation/server-app";
 })();
 
 async function main() {
-  const { b: base, l: limit, s: showTable, n: fileName, d: destinationPath } = yarg;
-  ServerApp.run({ base, limit, showTable, fileName, destinationPath } as RunOptions);
+  const { b: base, l: limit, s: showTable, n: fileName, d: fileDestination } = yarg;
+  ServerApp.run({ base, limit, showTable, fileName, fileDestination } as RunOptions);
 };
  
